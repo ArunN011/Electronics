@@ -1,0 +1,264 @@
+body, html {
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  padding: 15px 20px;
+  background: #111;
+}
+
+.navbar-brand img {
+  width: 120px;
+}
+
+.nav-link {
+  color: #fff;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #0d6efd;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.dropdown-menu {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.profile-icon {
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+.custom-nav {
+  gap: 40px;
+  transform: translateX(200px);
+}
+
+@media(max-width: 991px) {
+  .custom-nav {
+    transform: none;
+    text-align: center;
+  }
+
+  .dropdown-menu {
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .dropdown.show .dropdown-menu {
+    display: block;
+  }
+}
+
+.contact-section {
+  background: #121212;
+  color: white;
+  margin-top: 70px;
+}
+
+.contact-section h2 {
+  font-weight: 700;
+}
+
+.contact-info p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.contact-info i {
+  margin-right: 10px;
+  color: #0d6efd;
+}
+
+
+.form-control {
+  background: #1e1e1e;
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.form-control::placeholder {
+  color: #aaa;
+}
+
+.form-control:focus {
+  background: #1e1e1e;
+  color: white;
+  box-shadow: none;
+  border: 1px solid #0d6efd;
+}
+
+
+.submit-btn {
+  background: #0d6efd;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #0b5ed7;
+}
+
+
+@media (max-width: 768px) {
+  .contact-section {
+    text-align: center;
+  }
+}
+
+.footer {
+      background: #0b0b0b;
+      color: white;
+      padding: 60px 0 25px;
+    }
+
+    
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .footer-box {
+      flex: 1 1 180px;
+      min-width: 180px;
+    }
+
+    .footer-logo {
+      width: 130px;
+      margin-bottom: 15px;
+    }
+
+    .footer-box h5 {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .footer-box p {
+      color: #ccc;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+   
+    .footer-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-box ul li {
+      margin: 8px 0;
+    }
+
+    .footer-box ul li a {
+      color: #aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-box ul li a:hover {
+      color: #ff4d4d;
+      padding-left: 5px;
+    }
+
+   
+    .subscribe-box {
+      max-width: 220px;
+    }
+
+    .footer-input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 10px;
+    }
+
+    .footer-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      text-align: center;
+      background: #ff4d4d;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-btn:hover {
+      background: black;
+    }
+
+    
+    .footer-social {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .footer-social a {
+      margin: 0 12px;
+      font-size: 20px;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .footer-social a:hover {
+      color: #ff4d4d;
+      transform: translateY(-3px);
+    }
+
+    
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #333;
+      margin-top: 25px;
+      padding-top: 12px;
+      font-size: 14px;
+    }
+
+    
+    @media (max-width: 768px) {
+      .footer {
+        text-align: center;
+      }
+
+      .footer-flex {
+        justify-content: center;
+      }
+
+      .subscribe-box {
+        max-width: 100%;
+      }
+    }

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Tracking</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<link rel="stylesheet" href="order.css">
+</head>
+
+<body>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<div id="sidebar" class="sidebar">
+
+  <h4 class="logo">Stackly Admin</h4>
+
+  <ul class="sidebar-menu">
+
+  <li >
+    <a href="user-dashboard.html">
+      <i class="bi bi-grid"></i> Explore
+    </a>
+  </li>
+
+  <li class="active">
+    <a href="order.html">
+      <i class="bi bi-graph-up"></i> Orders
+    </a>
+  </li>
+
+
+  <li>
+    <a href="index.html">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+  </li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <button onclick="openSidebar()" class="menu-btn">
+    <i class="bi bi-list"></i>
+  </button>
+  <h5 id="welcome"></h5>
+</div>
+
+<div class="container mt-4">
+
+  <!-- ORDER CARD -->
+  <div class="card shadow p-4">
+
+    <div class="d-flex justify-content-between align-items-center">
+      <h4>Order #12345</h4>
+      <span class="badge bg-success px-3 py-2">On the way</span>
+    </div>
+
+    <p class="text-muted">Product: Washing Machine</p>
+
+    
+    <div class="progress mt-3">
+      <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated"></div>
+    </div>
+
+    
+    <div class="timeline mt-4">
+      <div class="step active">
+        <i class="bi bi-check-circle-fill"></i>
+        <p>Placed</p>
+      </div>
+
+      <div class="step">
+        <i class="bi bi-box-seam"></i>
+        <p>Packed</p>
+      </div>
+
+      <div class="step">
+        <i class="bi bi-truck"></i>
+        <p>Shipped</p>
+      </div>
+
+      <div class="step">
+        <i class="bi bi-geo-alt"></i>
+        <p>Out</p>
+      </div>
+
+      <div class="step">
+        <i class="bi bi-house"></i>
+        <p>Delivered</p>
+      </div>
+    </div>
+
+   
+    <div class="mt-4">
+      <h5>ETA: <span id="eta">10</span> sec</h5>
+      <p>Status: <span id="status">Order Placed</span></p>
+    </div>
+
+  </div>
+
+
+  <div class="card mt-4 shadow p-3">
+    <h5>Order Items</h5>
+
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Delivery</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Washing Machine</td>
+            <td>₹25,000</td>
+            <td><span class="badge bg-warning">Shipped</span></td>
+            <td>Tomorrow</td>
+          </tr>
+
+          <tr>
+            <td>Installation Kit</td>
+            <td>₹500</td>
+            <td><span class="badge bg-success">Packed</span></td>
+            <td>2 Days</td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function openSidebar() {
+  document.getElementById("sidebar").style.left = "0";
+  document.getElementById("overlay").style.display = "block";
+}
+
+function closeSidebar() {
+  document.getElementById("sidebar").style.left = "-250px";
+  document.getElementById("overlay").style.display = "none";
+}
+window.addEventListener("resize", function () {
+
+  if (window.innerWidth > 768) {
+  
+    document.getElementById("sidebar").style.left = "0";
+    document.getElementById("overlay").style.display = "none";
+  } else {
+   
+    document.getElementById("sidebar").style.left = "-250px";
+  }
+
+});
+
+
+let email = localStorage.getItem("userEmail") || "guest@gmail.com";
+document.getElementById("welcome").innerText = "Tracking for: " + email;
+
+
+let steps = document.querySelectorAll(".step");
+let progress = document.getElementById("progressBar");
+let status = document.getElementById("status");
+
+let texts = ["Order Placed","Packed","Shipped","Out for Delivery","Delivered"];
+
+let i = 0;
+let eta = 10;
+
+let interval = setInterval(() => {
+
+  document.getElementById("eta").innerText = eta;
+  eta--;
+
+  if (eta < 0) {
+
+    if (i < steps.length) {
+
+      steps[i].classList.add("active");
+
+      progress.style.width = ((i+1) / steps.length) * 100 + "%";
+
+      status.innerText = texts[i];
+
+      i++;
+      eta = 5;
+
+    } else {
+      clearInterval(interval);
+    }
+
+  }
+
+}, 1000);
+</script>
+</body>
+</html>

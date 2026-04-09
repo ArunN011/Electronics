@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="user-dashboard.css">
+</head>
+
+<body>
+
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+
+<div id="sidebar" class="sidebar">
+
+  <h4 class="logo">Stackly Admin</h4>
+
+  <ul class="sidebar-menu">
+
+  <li class="active">
+    <a href="user-dashboard.html">
+      <i class="bi bi-grid"></i> Explore
+    </a>
+  </li>
+
+  <li>
+    <a href="order.html">
+      <i class="bi bi-graph-up"></i> Orders
+    </a>
+  </li>
+
+
+  <li>
+    <a href="index.html">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+  </li>
+
+</ul>
+
+</div>
+
+
+<div class="main">
+
+ 
+  <div class="topbar">
+
+    <button class="menu-btn" onclick="openSidebar()">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <h5 id="welcome"></h5>
+
+    <div class="top-icons">
+      <i class="bi bi-bell"></i>
+      <i class="bi bi-person-circle"></i>
+    </div>
+
+  </div>
+
+  
+  <div class="container-fluid mt-3">
+
+  
+    <div class="row g-3">
+
+      <div class="col-lg-3 col-md-6">
+        <div class="card-box">
+          <h6>Total Balance</h6>
+          <h4>$5,837</h4>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="card-box">
+          <h6>Profit</h6>
+          <h4 class="text-success">+ $563</h4>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="card-box">
+          <h6>Orders</h6>
+          <h4>24</h4>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="card-box">
+          <h6>Wishlist</h6>
+          <h4>8</h4>
+        </div>
+      </div>
+
+    </div>
+    <div class="row mt-4">
+
+  
+  <div class="col-lg-8">
+    <div class="chart-box">
+      <h5>Performance</h5>
+      <canvas id="myChart"></canvas>
+    </div>
+  </div>
+
+
+  <div class="col-lg-4">
+    <div class="chart-box">
+      <h5>Quick Stats</h5>
+      <p>Orders Today: <b id="ordersToday">12</b></p>
+      <p>Revenue: <b id="revenue">₹45,000</b></p>
+      <p>Visitors: <b id="visitors">320</b></p>
+    </div>
+  </div>
+
+</div>
+
+  
+    <div class="table-box mt-4">
+
+      <h5>Recent Orders</h5>
+
+      <table class="table table-dark table-striped">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Washing Machine</td>
+            <td>₹25,000</td>
+            <td class="text-success">Delivered</td>
+          </tr>
+
+          <tr>
+            <td>Smart TV</td>
+            <td>₹45,000</td>
+            <td class="text-warning">Shipped</td>
+          </tr>
+
+          <tr>
+            <td>Headphones</td>
+            <td>₹3,000</td>
+            <td class="text-danger">Cancelled</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    
+function openSidebar() {
+  document.getElementById("sidebar").style.left = "0";
+  document.getElementById("overlay").style.display = "block";
+}
+
+function closeSidebar() {
+  document.getElementById("sidebar").style.left = "-250px";
+  document.getElementById("overlay").style.display = "none";
+}
+
+
+let email = localStorage.getItem("userEmail");
+
+if (!email) {
+  window.location.href = "login.html";
+} else {
+  document.getElementById("welcome").innerText = "Welcome, " + email;
+}
+
+let ctx = document.getElementById('myChart').getContext('2d');
+
+let chartData = {
+  labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+  datasets: [{
+    label: "Profit",
+    data: [10, 20, 15, 30, 25, 40],
+    borderColor: "#0d6efd",
+    tension: 0.4
+  }]
+};
+
+let myChart = new Chart(ctx, {
+  type: 'line',
+  data: chartData,
+  options: {
+    plugins: {
+      legend: { display: false }
+    }
+  }
+});
+
+setInterval(() => {
+
+ 
+  let newValue = Math.floor(Math.random() * 50) + 10;
+
+  chartData.datasets[0].data.push(newValue);
+  chartData.datasets[0].data.shift();
+
+  myChart.update();
+
+
+  document.getElementById("ordersToday").innerText = Math.floor(Math.random()*50);
+  document.getElementById("revenue").innerText = "₹" + (Math.floor(Math.random()*50000));
+  document.getElementById("visitors").innerText = Math.floor(Math.random()*1000);
+
+}, 2000);
+</script>
+</body>
+</html>
